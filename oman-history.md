@@ -1,0 +1,3 @@
+---
+permalink: /oman-history.html
+---
