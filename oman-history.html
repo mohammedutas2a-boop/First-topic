@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المقومات التاريخية لعمان</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #8a6f2e;
+    --deep: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --text: #f0ead8;
+    --text-muted: #a09070;
+    --red: #8B1A1A;
+    --red-light: #c0392b;
+    --green: #1a3a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    line-height: 1.8;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 60%, #1c1408 0%, #0a0a0f 70%);
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px);
+  }
+
+  .hero-khanjar {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    animation: floatY 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(201,168,76,0.4));
+  }
+
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .hero-subtitle {
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text);
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+    max-width: 800px;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-divider {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 2rem auto;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .hero-desc {
+    max-width: 600px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.1s forwards;
+    font-weight: 300;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold-dim);
+    font-size: 0.8rem;
+    animation: pulse 2s infinite;
+  }
+
+  .scroll-indicator::after {
+    content: '⬇';
+    font-size: 1.2rem;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 1rem 2rem;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    border: 1px solid transparent;
+  }
+
+  nav a:hover {
+    color: var(--gold);
+    border-color: rgba(201,168,76,0.3);
+  }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text);
+    position: relative;
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin-top: 1rem;
+  }
+
+  .section-body {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 2;
+    margin-top: 1.5rem;
+    max-width: 750px;
+  }
+
+  /* ===== GEOGRAPHY ===== */
+  #geography { background: var(--surface); }
+
+  .geo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  @media(max-width: 700px) { .geo-grid { grid-template-columns: 1fr; } }
+
+  .geo-card {
+    background: var(--surface2);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .geo-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-4px);
+  }
+
+  .geo-card-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+  .geo-card h3 {
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    margin-bottom: 0.8rem;
+  }
+
+  .geo-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.03));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .stat-box .num {
+    font-family: 'Amiri', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    display: block;
+    font-weight: 700;
+  }
+
+  .stat-box .lbl {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+
+  /* ===== EFFECTS TABLE ===== */
+  .effects-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  @media(max-width: 700px) { .effects-row { grid-template-columns: 1fr; } }
+
+  .effect-box {
+    border-radius: 12px;
+    padding: 2rem;
+  }
+
+  .effect-pos {
+    background: linear-gradient(135deg, rgba(26,58,42,0.8), rgba(26,58,42,0.3));
+    border: 1px solid rgba(46,139,87,0.3);
+  }
+
+  .effect-neg {
+    background: linear-gradient(135deg, rgba(139,26,26,0.4), rgba(139,26,26,0.1));
+    border: 1px solid rgba(192,57,43,0.3);
+  }
+
+  .effect-box h3 {
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .effect-pos h3 { color: #6fcf97; }
+  .effect-neg h3 { color: #eb5757; }
+
+  .effect-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .effect-box ul li {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    padding-right: 1.2rem;
+    position: relative;
+  }
+
+  .effect-pos li::before { content: '✦'; position: absolute; right: 0; color: #6fcf97; font-size: 0.7rem; top: 0.3rem; }
+  .effect-neg li::before { content: '✦'; position: absolute; right: 0; color: #eb5757; font-size: 0.7rem; top: 0.3rem; }
+
+  /* ===== NAMES TABLE ===== */
+  #names { background: var(--surface); }
+
+  .names-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2.5rem;
+    font-size: 0.95rem;
+  }
+
+  .names-table thead tr {
+    background: rgba(201,168,76,0.15);
+    border-bottom: 2px solid rgba(201,168,76,0.3);
+  }
+
+  .names-table th {
+    padding: 1rem 1.5rem;
+    text-align: right;
+    color: var(--gold-light);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+  }
+
+  .names-table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+
+  .names-table tr:hover td {
+    background: rgba(201,168,76,0.04);
+    color: var(--text);
+  }
+
+  .names-table .name-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light);
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 1rem;
+    font-family: 'Amiri', serif;
+  }
+
+  /* ===== TRAVELERS ===== */
+  .traveler-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  @media(max-width: 700px) { .traveler-cards { grid-template-columns: 1fr; } }
+
+  .traveler-card {
+    background: var(--surface2);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .traveler-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(201,168,76,0.35);
+  }
+
+  .traveler-header {
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .traveler-header h3 {
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+  }
+
+  .traveler-header .date {
+    font-size: 0.8rem;
+    color: var(--gold-dim);
+    margin-top: 0.3rem;
+  }
+
+  .traveler-body {
+    padding: 1.5rem 2rem;
+  }
+
+  .traveler-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .traveler-body li {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    padding-right: 1.5rem;
+    position: relative;
+    line-height: 1.7;
+  }
+
+  .traveler-body li::before {
+    content: '◆';
+    position: absolute;
+    right: 0;
+    color: var(--gold);
+    font-size: 0.5rem;
+    top: 0.5rem;
+  }
+
+  /* ===== KEY POINTS ===== */
+  #key { background: var(--surface); }
+
+  .key-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .key-item {
+    background: var(--surface2);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 12px;
+    padding: 1.8rem;
+    text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .key-item:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+  }
+
+  .key-item .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+  .key-item p {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    line-height: 1.8;
+  }
+
+  .key-item strong {
+    display: block;
+    color: var(--gold-light);
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    font-family: 'Amiri', serif;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  footer .logo { font-size: 2rem; margin-bottom: 1rem; }
+  footer p { max-width: 500px; margin: 0 auto; line-height: 2; }
+
+  /* ===== DIVIDER ===== */
+  .ornament {
+    text-align: center;
+    color: var(--gold-dim);
+    font-size: 1.5rem;
+    padding: 1rem 0;
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-khanjar">🏛️</div>
+  <p class="hero-subtitle">جامعة التقنية والعلوم التطبيقية</p>
+  <h1 class="hero-title">
+    المقومات التاريخية لعمان
+    <span>وأثرها في تكوين الشخصية الحضارية العمانية</span>
+  </h1>
+  <div class="hero-divider"></div>
+  <p class="hero-desc">
+    التاريخ العماني غني بمعطياته، ثري بأحداثه، عميق في جذوره — منطلق محفز حقيقي لازدهار الحضارة العمانية.
+  </p>
+  <div class="scroll-indicator">تصفح</div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <a href="#geography">الموقع الجغرافي</a>
+  <a href="#names">الأسماء التاريخية</a>
+  <a href="#travelers">الرحالة والجغرافيون</a>
+  <a href="#key">أبرز النقاط</a>
+</nav>
+
+<!-- GEOGRAPHY -->
+<div id="geography">
+  <div class="section">
+    <p class="section-label">الموضوع الأول</p>
+    <h2 class="section-title">الموقع الجغرافي وأثره في تكوين الحضارة العمانية</h2>
+    <p class="section-body">
+      تقع سلطنة عمان في أقصى الجنوب الشرقي لشبه الجزيرة العربية، ممتدة على شكل شبه جزيرة لها ثلاث واجهات بحرية مترابطة، وتتحكم عبر شبه جزيرة مسندم في مضيق هرمز الاستراتيجي. وعلى الرغم من طابعها القاري والبحري المزدوج، فإن الغلبة كانت دائماً للواجهات البحرية.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <span class="num">3168</span>
+        <div class="lbl">كيلومتر طول الساحل</div>
+      </div>
+      <div class="stat-box">
+        <span class="num">3</span>
+        <div class="lbl">واجهات بحرية مترابطة</div>
+      </div>
+      <div class="stat-box">
+        <span class="num">3000+</span>
+        <div class="lbl">سنة من الحضارة البحرية</div>
+      </div>
+    </div>
+
+    <div class="geo-grid">
+      <div class="geo-card">
+        <div class="geo-card-icon">🌊</div>
+        <h3>الخليج العربي</h3>
+        <p>الواجهة الشمالية حيث تتحكم شبه جزيرة مسندم في مضيق هرمز بصورة استراتيجية بالغة الأهمية.</p>
+      </div>
+      <div class="geo-card">
+        <div class="geo-card-icon">⚓</div>
+        <h3>بحر عمان</h3>
+        <p>الواجهة الشرقية التي مكّنت العمانيين من التواصل مع حضارات الهند وشرق آسيا وبلاد الرافدين.</p>
+      </div>
+      <div class="geo-card">
+        <div class="geo-card-icon">🌍</div>
+        <h3>بحر العرب</h3>
+        <p>الواجهة الجنوبية الرابطة لعمان بالسواحل الأفريقية والطرق التجارية العالمية القديمة.</p>
+      </div>
+      <div class="geo-card">
+        <div class="geo-card-icon">🏜️</div>
+        <h3>الربع الخالي</h3>
+        <p>بحر من الرمال يحد عمان من الغرب، مما جعل التوجه البحري الخيار الحضاري الطبيعي لأهلها.</p>
+      </div>
+    </div>
+
+    <div class="ornament">✦ ✦ ✦</div>
+
+    <div class="effects-row">
+      <div class="effect-box effect-pos">
+        <h3>✅ الأثر الإيجابي</h3>
+        <ul>
+          <li>نقطة التقاء الطرق التجارية الدولية</li>
+          <li>ازدهار النشاط البحري والموانئ الطبيعية</li>
+          <li>التواصل مع الحضارات الإنسانية المختلفة</li>
+          <li>الدخول إلى الأسواق العالمية في مختلف الدول</li>
+          <li>التميز في تجارة العبور (الترانزيت)</li>
+        </ul>
+      </div>
+      <div class="effect-box effect-neg">
+        <h3>⚠️ الأثر السلبي</h3>
+        <ul>
+          <li>استقطاب أطماع القوى الخارجية</li>
+          <li>تنافس الفرس واليونان والرومان عليها</li>
+          <li>الاحتلال البرتغالي والهولندي</li>
+          <li>التدخل الفرنسي والإنجليزي</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAMES -->
+<div id="names">
+  <div class="section">
+    <p class="section-label">الأسماء التاريخية</p>
+    <h2 class="section-title">مسميات عمان عبر الحضارات</h2>
+    <p class="section-body">
+      تُعدّ عمان من أقدم الكيانات السياسية في شبه الجزيرة العربية، ومن الكيانات المؤثرة في حضارات الشرق الأدنى منذ الألف الثالث قبل الميلاد. وقد احتفظت بعلاقات وسيعة مع الحضارات المجاورة في الهند والخليج وبلاد الرافدين.
+    </p>
+
+    <table class="names-table">
+      <thead>
+        <tr>
+          <th>الحضارة / المصدر</th>
+          <th>الاسم</th>
+          <th>المعنى والدلالة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>العرب القدماء</td>
+          <td><span class="name-badge">عُمان</span></td>
+          <td>الاستقرار والإقامة — "العُمُن" بمعنى المقيمون في مكان</td>
+        </tr>
+        <tr>
+          <td>اليونانيون القدماء</td>
+          <td><span class="name-badge">مسقا / موشا</span></td>
+          <td>يشير إلى ميناء سمهرم في ظفار، ويُراد به إقليم عمان كاملاً</td>
+        </tr>
+        <tr>
+          <td>السومريون (بلاد الرافدين)</td>
+          <td><span class="name-badge">مجان (MAGAN)</span></td>
+          <td>هيكل السفينة / أرض النحاس — يدل على براعتهم في صناعة السفن والمعادن</td>
+        </tr>
+        <tr>
+          <td>الكلدانيون</td>
+          <td><span class="name-badge">إيليتا</span></td>
+          <td>اسم أطلقه الكلدانيون من شعوب بلاد الرافدين</td>
+        </tr>
+        <tr>
+          <td>الفرس الساسانيون</td>
+          <td><span class="name-badge">مزون</span></td>
+          <td>السحب المحملة بالمياه — يدل على وفرة المياه وازدهار الزراعة</td>
+        </tr>
+        <tr>
+          <td>المؤرخ يلينوس الروماني</td>
+          <td><span class="name-badge">عمانه (Omana)</span></td>
+          <td>يُرجَّح أنها تشير إلى مدينة صحار المركز الاقتصادي الأهم قديماً</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TRAVELERS -->
+<div id="travelers" style="background: var(--surface);">
+  <div class="section">
+    <p class="section-label">شهادات التاريخ</p>
+    <h2 class="section-title">الرحالة والجغرافيون عن عمان</h2>
+    <p class="section-body">
+      بحكم الانفتاح العماني على الحضارات الإنسانية، توافد الرحالة والجغرافيون والمستكشفون إلى عمان، وركزوا في مؤلفاتهم على ثلاث قضايا: الموقع الجغرافي والمدن، وعادات الشعب وهويته، والثروات الطبيعية والاقتصادية.
+    </p>
+
+    <div class="traveler-cards">
+      <div class="traveler-card">
+        <div class="traveler-header">
+          <h3>🧭 وليم بالجريف</h3>
+          <p class="date">الرحالة البريطاني — القرن التاسع عشر</p>
+        </div>
+        <div class="traveler-body">
+          <ul>
+            <li>وصف عمان بأنها "مملكة تجارية" والجزء الأغنى في الجزيرة العربية</li>
+            <li>أشاد بالتسامح الديني الموجود في عمان مع مختلف الأجناس والديانات</li>
+            <li>وصف الإنسان العماني باللطافة وحسن الأخلاق في التعامل</li>
+            <li>أكد على الثروة الزراعية والمعدنية وصلاحية أراضيها للصناعة</li>
+            <li>وصف عمان بأنها شبه هلال كبير، البحر أمامه والربع الخالي خلفه</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="traveler-card">
+        <div class="traveler-header">
+          <h3>📚 الإدريسي</h3>
+          <p class="date">أبو عبدالله محمد الإدريسي — 1100 – 1169م</p>
+        </div>
+        <div class="traveler-body">
+          <ul>
+            <li>وصف مدينة صحار بأنها أقدم المدن العمانية ومقصد للتجارة</li>
+            <li>ذكر مرباط وشهرتها في إنتاج اللبان وتصديره</li>
+            <li>وصف صور وقلهات بأنهما مدينتان عامرتان على البحر</li>
+            <li>أكد على وفرة النخيل والفواكه كالموز والرمان والتين والعنب</li>
+            <li>تناول دور السفن العمانية في التجارة مع أفريقيا والهند والصين</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KEY POINTS -->
+<div id="key">
+  <div class="section">
+    <p class="section-label">للمراجعة</p>
+    <h2 class="section-title">أبرز النقاط المهمة</h2>
+    <div class="key-grid">
+      <div class="key-item">
+        <div class="icon">🌊</div>
+        <strong>دولة بحرية بامتياز</strong>
+        <p>معظم حدود عمان بحرية أو محيطية بسبب صعوبة التضاريس البرية والصحاري</p>
+      </div>
+      <div class="key-item">
+        <div class="icon">⛵</div>
+        <strong>رواد الملاحة البحرية</strong>
+        <p>تميّز العمانيون في صناعة السفن والملاحة وأصبحوا وسطاء تجاريين بين الحضارات</p>
+      </div>
+      <div class="key-item">
+        <div class="icon">🏺</div>
+        <strong>حضارة موثقة</strong>
+        <p>اسم عمان موثق منذ القرن الثاني الميلادي على أقل تقدير في خريطة بطليموس</p>
+      </div>
+      <div class="key-item">
+        <div class="icon">🤝</div>
+        <strong>تواصل حضاري</strong>
+        <p>علاقات وسيعة مع بلاد الرافدين، الهند، أفريقيا، الصين منذ الألف الثالث قبل الميلاد</p>
+      </div>
+      <div class="key-item">
+        <div class="icon">⚒️</div>
+        <strong>أرض النحاس</strong>
+        <p>عُرفت قديماً بتعدين النحاس وتصنيعه، مما جعلها مورداً حضارياً للشعوب المجاورة</p>
+      </div>
+      <div class="key-item">
+        <div class="icon">🕊️</div>
+        <strong>التسامح والانفتاح</strong>
+        <p>وصف الرحالة عمان بالتسامح الفريد مع الأجناس والأديان المختلفة</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">🏛️</div>
+  <p>
+    ملخص الفصل الأول<br>
+    <strong style="color: var(--gold);">المقومات التاريخية لعمان وأثرها في تكوين الشخصية الحضارية العمانية</strong><br>
+    جامعة التقنية والعلوم التطبيقية
+  </p>
+</footer>
+
+</body>
+</html>
